@@ -29,7 +29,13 @@ let
     system = pkgs.stdenv.hostPlatform.system;
     config.allowUnfree = true;
   };
-  package = obsidianPkgs.obsidian-headless;
+  package = obsidianPkgs.obsidian-headless.overrideAttrs (old: {
+    # Pass the pinned Node headers directly to node-gyp. npm can drop the
+    # nodedir command-line setting and trigger a download in the sandbox.
+    env = (old.env or { }) // {
+      npm_config_nodedir = obsidianPkgs.srcOnly obsidianPkgs.nodejs;
+    };
+  });
 
   available = lib.meta.availableOn pkgs.stdenv.hostPlatform package;
 in

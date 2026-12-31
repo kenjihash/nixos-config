@@ -1,24 +1,24 @@
 { lib, stdenv, stdenvNoCC, fetchurl, autoPatchelfHook, openssl }:
 
 let
-  version = "0.29.0";
+  version = "0.29.63";
   # Install the pinned binary without upstream hooks, skills, or sidecars.
   assets = {
     aarch64-linux = {
       name = "linux-arm64";
-      sha256 = "54086386c8bd6335a133bcc3f9ed28ef4ba861cf072b70cef32d0e1d124829fb";
+      sha256 = "130386513f09fabeb7ab7e28c9ba99c1c5a39a20242d8bf29152267988321f51";
     };
     x86_64-linux = {
       name = "linux-x64";
-      sha256 = "f2c575e7ae219472a45f53adb667ebb6eff13c2d89726d992d1f984a81161391";
+      sha256 = "6b59cb1b118dd11d70f81fad43046f75c536dc3a97c33d7a378463950d7bf576";
     };
     aarch64-darwin = {
       name = "darwin-arm64";
-      sha256 = "c383a5ff5338af20ced2c0090926e0ecd6a6019dcdd4112901bbb859e4186c06";
+      sha256 = "d5c29af5cd15c040523ca020861eadcf214676f3d464618f8b74f4c2b7efae33";
     };
     x86_64-darwin = {
       name = "darwin-x64";
-      sha256 = "3d6da648a26887753fc959b547a7654fbe20200de5eb1aea93d839fee79173fa";
+      sha256 = "28b67288d53ed065673626902725642511e7717c7e9e23d9ec7bafdcb6df5b5d";
     };
   };
   system = stdenvNoCC.hostPlatform.system;
